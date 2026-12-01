@@ -100,10 +100,23 @@ class CourseValidator:
             total_lectures_found += len(lec_dirs)
 
             for ldir in lec_dirs:
-                for req_file in REQUIRED_LECTURE_FILES:
-                    fpath = ldir / req_file
-                    is_valid = fpath.exists() and fpath.stat().st_size > 0
-                    self.record_check(is_valid, f"Lecture {ldir.name} missing or empty file: {req_file}")
+                ipynbs = list(ldir.glob("*.ipynb"))
+                if ipynbs:
+                    nb_path = ipynbs[0]
+                    try:
+                        nb_data = json.loads(nb_path.read_text(encoding="utf-8"))
+                        cells = nb_data.get("cells", [])
+                        has_md = any(c.get("cell_type") == "markdown" and c.get("source") for c in cells)
+                        has_code = any(c.get("cell_type") == "code" and c.get("source") for c in cells)
+                        is_valid = len(cells) >= 5 and has_md and has_code
+                    except Exception:
+                        is_valid = False
+                    self.record_check(is_valid, f"Lecture notebook invalid or incomplete: {ldir.name}/{nb_path.name}")
+                else:
+                    for req_file in REQUIRED_LECTURE_FILES:
+                        fpath = ldir / req_file
+                        is_valid = fpath.exists() and fpath.stat().st_size > 0
+                        self.record_check(is_valid, f"Lecture {ldir.name} missing or empty file: {req_file}")
 
         expected_total = sum(c for _, c in EXPECTED_MODULES)
         self.record_check(total_lectures_found == expected_total, f"Expected {expected_total} total lectures, found {total_lectures_found}")

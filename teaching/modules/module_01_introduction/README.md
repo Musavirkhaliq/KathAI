@@ -34,15 +34,15 @@ Automatic Speech Recognition ──► Low-Resource Challenges ──► Our Kas
 
 | Lecture | Title | Central Question |
 | :---: | :--- | :--- |
-| **L01** | [Understanding Human Speech, Language and Communication](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_01_human_speech_and_communication/README.md) | *What happens when one human speaks and another human understands?* |
-| **L02** | [Automatic Speech Recognition: Challenges and Mathematical Formulation](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_02_asr_challenges_and_formulation/README.md) | *Given an uncertain acoustic signal, how can a machine determine what was spoken?* |
-| **L03** | [Low-Resource Speech Recognition and Our Kashmiri Research Journey](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_03_low_resource_and_kashmiri_journey/README.md) | *Why did existing speech recognition technologies struggle with Kashmiri, and how are we approaching this research problem?* |
+| **L01** | [Understanding Human Speech, Language and Communication](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_01_human_speech_and_communication/lecture_01.ipynb) | *What happens when one human speaks and another human understands?* |
+| **L02** | [Automatic Speech Recognition: Challenges and Mathematical Formulation](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_02_asr_challenges_and_formulation/lecture_02.ipynb) | *Given an uncertain acoustic signal, how can a machine determine what was spoken?* |
+| **L03** | [Low-Resource Speech Recognition and Our Kashmiri Research Journey](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_03_low_resource_and_kashmiri_journey/lecture_03.ipynb) | *Why did existing speech recognition technologies struggle with Kashmiri, and how are we approaching this research problem?* |
 
 ---
 
 ## End-of-Module Collaborative Research Activity (Research Activity 01)
 
-Students complete **Research Activity 01** (detailed in Lecture 03's [`research_connections.md`](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_03_low_resource_and_kashmiri_journey/research_connections.md)):
+Students complete **Research Activity 01** (detailed inside [`lecture_03.ipynb`](file:///home/musa/Kashmiri%20Project/teaching/modules/module_01_introduction/lecture_03_low_resource_and_kashmiri_journey/lecture_03.ipynb)):
 - Learn to read a speech research paper using the **Guided Paper-Reading Template**.
 - Inspect verified baseline evidence and categorize successful vs. failed Kashmiri transcriptions as `[HYPOTHESIS]` entries.
 - Establish four provisional overarching research questions (`RQ-01` through `RQ-04`).

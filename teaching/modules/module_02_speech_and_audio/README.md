@@ -31,7 +31,7 @@
 
 | Session | Focus | Kashmiri ASR Connection | Duration |
 | :--- | :--- | :--- | :---: |
-| **L04** | [Physics of Sound and Acoustic Waves](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_04_physics_of_sound_and_waves/README.md) | Acoustic and environmental variability | 75 min |
-| **L05** | [Biology of Speech Production and Source-Filter Theory](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_05_biology_of_speech_production_and_source_filter/README.md) | Language-specific speech sound production | 75 min |
-| **L06** | [Acoustic Phonetics, Human Hearing and Speech Perception](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_06_acoustic_phonetics_and_perception/README.md) | Acoustic discrimination and potential recognition errors | 75 min |
+| **L04** | [Physics of Sound and Acoustic Waves](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_04_physics_of_sound_and_waves/lecture_04.ipynb) | Acoustic and environmental variability | 75 min |
+| **L05** | [Biology of Speech Production and Source-Filter Theory](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_05_biology_of_speech_production_and_source_filter/lecture_05.ipynb) | Language-specific speech sound production | 75 min |
+| **L06** | [Acoustic Phonetics, Human Hearing and Speech Perception](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_06_acoustic_phonetics_and_perception/lecture_06.ipynb) | Acoustic discrimination and potential recognition errors | 75 min |
 | **Lab** | Collaborative Acoustic Research Lab (Research Activity 02) | Standardized acoustic measurement & protocol | 90 min |
