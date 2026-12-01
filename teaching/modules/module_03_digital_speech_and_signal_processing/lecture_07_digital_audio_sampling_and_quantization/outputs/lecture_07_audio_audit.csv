@@ -1,0 +1,6 @@
+sample_id,dataset_source,sample_rate_hz,channels,format,subtype,duration_seconds,frames,actual_file_bytes,peak_amplitude,rms_amplitude,dc_offset,saturation_fraction,quality_flag,observations,hypothesis
+EDU-001,IndicVoices_Kashmiri,16000,1,WAV,PCM_16,3.239,51824,103692,0.06128,0.01133,3e-06,0.0,OK,Audited via Lecture 07 pipeline,22.05 kHz Bolbosh behavior deferred to L11
+EDU-002,IndicVoices_Kashmiri,16000,1,WAV,PCM_16,5.631,90096,180236,0.82407,0.23712,-0.000107,0.0,OK,Audited via Lecture 07 pipeline,22.05 kHz Bolbosh behavior deferred to L11
+EDU-003,Gaash_Bolbosh,22050,1,WAV,PCM_16,3.532,77881,155806,0.78918,0.08984,-4e-05,0.0,OK,Audited via Lecture 07 pipeline,22.05 kHz Bolbosh behavior deferred to L11
+EDU-004,indicvoices_r,16000,1,WAV,PCM_16,5.7971,92753,185550,0.97314,0.13449,-3.8e-05,0.0,OK,Audited via Lecture 07 pipeline,22.05 kHz Bolbosh behavior deferred to L11
+EDU-005,Gaash_Bolbosh,22050,1,WAV,PCM_16,14.75,325238,650520,0.96228,0.17656,0.000755,0.0,OK,Audited via Lecture 07 pipeline,22.05 kHz Bolbosh behavior deferred to L11
