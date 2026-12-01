@@ -1,19 +1,37 @@
-# Module 02: Speech Signal Processing & The Mathematics of Sound
+# Module 02: Science of Human Speech
 
-## Module Description
-Waveform physics, Nyquist sampling theorem, PCM encoding, windowed sinc resampling, Fourier transforms, spectrograms, and filterbanks.
+**Central Question**: *How do humans produce, transmit and perceive speech, and how is linguistic information encoded within acoustic signals?*  
+**Module Philosophy**: Understand speech as a natural scientific phenomenon before studying its digital and computational representations.  
+**Prerequisites**: Module 01, elementary algebra, trigonometry, and logarithms.  
+**Manuscript Contribution**: **Section 3.1 — Kashmiri Acoustic Phonetics Background** (subject to scientific validity of resulting investigations) in [`teaching/manuscript/PAPER_OUTLINE.md`](file:///home/musa/Kashmiri%20Project/teaching/manuscript/PAPER_OUTLINE.md).
 
-## Primary Research Connection
-Stage 20R/20S (22.05 kHz audio bug discovery and Kaiser windowed sinc recovery).
+---
 
-## Lectures in this Module
+## Learning Progression
 
-- **[LECTURE_03](../../lectures/lecture_03/README.md)**: The Mathematics of Sound and Digital Audio
-- **[LECTURE_04](../../lectures/lecture_04/README.md)**: Audio Preprocessing, Resampling, and the 22.05 kHz Defect
-- **[LECTURE_05](../../lectures/lecture_05/README.md)**: Fourier Transforms, Spectrograms, and Filterbanks
+```
+  PHYSICS (L04): How does sound exist and propagate?
+         │
+         ▼
+  BIOLOGY (L05): How does the human body generate speech?
+         │
+         ▼
+  ACOUSTIC PHONETICS (L06): How are different speech sounds encoded?
+         │
+         ▼
+  HUMAN PERCEPTION (L06): How do humans distinguish and recognise speech?
+         │
+         ▼
+  KASHMIRI ASR RESEARCH: Which acoustic distinctions must our system learn?
+```
 
-## Key Learning Outcomes
-By completing this module, students will:
-1. Master the theoretical mathematics and engineering principles of this stage of the ASR pipeline.
-2. Understand the exact historical decisions, failures, and empirical breakthroughs achieved in the Kashmiri AI initiative.
-3. Implement, debug, and run corresponding modular code on authentic speech datasets.
+---
+
+## Recommended Teaching Schedule (5h 15m Total)
+
+| Session | Focus | Kashmiri ASR Connection | Duration |
+| :--- | :--- | :--- | :---: |
+| **L04** | [Physics of Sound and Acoustic Waves](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_04_physics_of_sound_and_waves/README.md) | Acoustic and environmental variability | 75 min |
+| **L05** | [Biology of Speech Production and Source-Filter Theory](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_05_biology_of_speech_production_and_source_filter/README.md) | Language-specific speech sound production | 75 min |
+| **L06** | [Acoustic Phonetics, Human Hearing and Speech Perception](file:///home/musa/Kashmiri%20Project/teaching/modules/module_02_speech_and_audio/lecture_06_acoustic_phonetics_and_perception/README.md) | Acoustic discrimination and potential recognition errors | 75 min |
+| **Lab** | Collaborative Acoustic Research Lab (Research Activity 02) | Standardized acoustic measurement & protocol | 90 min |

@@ -25,7 +25,7 @@ from urllib.parse import unquote
 TEACHING_DIR = Path("/home/musa/Kashmiri Project/teaching")
 
 EXPECTED_MODULES = [
-    ("module_01_introduction", 2),
+    ("module_01_introduction", 3),
     ("module_02_speech_and_audio", 3),
     ("module_03_kashmiri_language_and_data", 4),
     ("module_04_deep_learning_for_asr", 4),
@@ -105,7 +105,8 @@ class CourseValidator:
                     is_valid = fpath.exists() and fpath.stat().st_size > 0
                     self.record_check(is_valid, f"Lecture {ldir.name} missing or empty file: {req_file}")
 
-        self.record_check(total_lectures_found == 35, f"Expected 35 total lectures, found {total_lectures_found}")
+        expected_total = sum(c for _, c in EXPECTED_MODULES)
+        self.record_check(total_lectures_found == expected_total, f"Expected {expected_total} total lectures, found {total_lectures_found}")
 
     def validate_case_studies(self):
         print("=== Checking 15 Research Case Studies ===")

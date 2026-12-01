@@ -1,107 +1,144 @@
-# EduCasheer Kashmiri ASR: University Course Syllabus
+# Speech Science and Automatic Speech Recognition: From First Principles to Research
 
 **Course Code**: CS-892 / EE-892  
-**Course Title**: Automatic Speech Recognition: From First Principles to Low-Resource Production Systems  
-**Academic Level**: Graduate / Advanced Undergraduate  
-**Credits**: 4.0 Semester Units (3 Hours Lecture, 2 Hours Laboratory per week)  
-**Prerequisites**: Multivariable Calculus, Linear Algebra, Probability & Statistics, Deep Learning (PyTorch), Basic Digital Signal Processing.
+**Academic Level**: Graduate / Research Seminar  
+**Pedagogical Model**: Bottom-Up Speech Science + Running Research Case Study (EduCasheer Kashmiri ASR) + Progressive Collaborative Manuscript  
+**Manuscript Workspace**: [`teaching/manuscript/README.md`](file:///home/musa/Kashmiri%20Project/teaching/manuscript/README.md)
 
 ---
 
-## 1. Course Description
+## 1. Course Mission
 
-This course provides an advanced, comprehensive treatment of modern Automatic Speech Recognition (ASR), with a rigorous focus on the unique challenges of building production systems for morphologically rich, low-resource languages. Using the **EduCasheer Kashmiri ASR Research Project** (Stages 1 through 27) as an authentic empirical laboratory, students explore the full pipeline: acoustic physics, Kashmiri phonology and orthography, self-supervised representation learning (Wav2Vec 2.0 / XLS-R), Connectionist Temporal Classification (CTC), dynamic programming decoding, n-gram language model shallow fusion, scientific benchmarking, and production streaming inference.
+This course teaches the universal scientific, mathematical, linguistic, and computational foundations of human speech and Automatic Speech Recognition (ASR) through the real-world research problem of building a rigorous ASR system for the **Kashmiri language** (*Koshur*).
 
-Students will not merely learn theoretical models; they will examine actual historical failures—such as sample-rate interpolation distortion, speaker data leakage across splits, and minimum WER sequence loss instability—and master the engineering disciplines required to deliver certified state-of-the-art ASR systems.
-
----
-
-## 2. Grading Scheme
-
-| Component | Weight | Description |
-|---|---|---|
-| **Homework Assignments (6)** | **30%** | Theoretical problem sets and PyTorch implementation modules (5% each). |
-| **Laboratory Sessions & Quizzes** | **15%** | Weekly hands-on lab notebooks and end-of-lecture comprehension quizzes. |
-| **Midterm Examination** | **20%** | Comprehensive written & analytical exam covering Modules 01 through 06. |
-| **Capstone Project** | **25%** | Complete end-to-end Kashmiri ASR system design, ablation study, and oral defense. |
-| **Final Examination** | **10%** | Synoptic examination covering decoding, benchmarking, and production engineering. |
+Every module simultaneously serves three objectives:
+1. **Scientific Mastery**: Establish universal speech science from first principles—strictly bottom-up, without introducing concepts before their prerequisites.
+2. **Transparent Research Reconstruction**: Inspect the real EduCasheer Kashmiri ASR repository (code, manifests, checkpoints, logs, failures, and forensic audits) with strict epistemic honesty.
+3. **Collaborative Paper Development**: Every module includes a structured research activity that directly populates a section of our collaborative research manuscript ([`PAPER_OUTLINE.md`](file:///home/musa/Kashmiri%20Project/teaching/manuscript/PAPER_OUTLINE.md)).
 
 ---
 
-## 3. 14-Week Course Schedule
+## 2. The 11-Question Concept Framework
 
-```
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| Week | Module                      | Lectures Covered                                   | Lab & Deliverables       |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 01   | Mod 01: Foundations         | L01: What is ASR? Probability Formulation          | Lab 01: Audio I/O        |
-|      |                             | L02: Anatomy of Modern ASR Pipelines               | Setup Environment        |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 02   | Mod 02: Signal Processing   | L03: Sound Waves, Sampling & Quantization          | Lab 02: FFT & Spectrogram|
-|      |                             | L04: Resampling Physics & The 22.05 kHz Defect     | **Assignment 1 Out**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 03   | Mod 02 & Mod 03             | L05: Short-Time Fourier Analysis & Filterbanks     | Lab 03: Mel Filterbanks  |
-|      |                             | L06: Kashmiri Phonology & Perso-Arabic Orthography | **Assignment 1 Due**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 04   | Mod 03: Language & Data     | L07: Text Normalization & Unicode Standardization  | Lab 04: Normalizer Impl  |
-|      |                             | L08: Speech Corpora Collection & Curation          | **Assignment 2 Out**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 05   | Mod 03 & Mod 04             | L09: Dataset Manifests & Split Contamination Audit | Lab 05: Contamination   |
-|      |                             | L10: Deep Learning Foundations: CNNs & Residuals   | **Assignment 2 Due**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 06   | Mod 04: Deep Architectures  | L11: Temporal Convolutions & Receptive Fields      | Lab 06: Wav2Vec2 CNN     |
-|      |                             | L12: Self-Attention & Multi-Head Transformers      | **Assignment 3 Out**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 07   | Mod 04 & Mod 05             | L13: Self-Supervised Learning & XLS-R Foundation   | Lab 07: Feature Extract  |
-|      |                             | L14: The Alignment Problem in Speech Recognition   | **MIDTERM REVIEW**       |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 08   | **MIDTERM & CTC**           | **MIDTERM EXAMINATION** (Modules 01 - 04)          | Lab 08: CTC Toy Loss     |
-|      | Mod 05: CTC Foundations     | L15: Connectionist Temporal Classification (CTC)   | **Assignment 3 Due**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 09   | Mod 05 & Mod 06             | L16: The Kashmiri CTC Acoustic Model Architecture  | Lab 09: CTC Training     |
-|      |                             | L17: Building an End-to-End PyTorch Training Loop  | **Assignment 4 Out**     |
-|      |                             | L18: Fine-Tuning Dynamics, Schedules & Warmup      |                          |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 10   | Mod 06: Scaling & Stability | L19: Acoustic Scaling: Model B-01 to B-02C         | Lab 10: Loss Auditing    |
-|      |                             | L20: Training Stability, Gradient Clamping & OOMs  | **Assignment 4 Due**     |
-|      |                             |                                                    | **Assignment 5 Out**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 11   | Mod 07: Decoding & LMs      | L21: Greedy Decoding & CTC Prefix Beam Search      | Lab 11: Prefix Search    |
-|      |                             | L22: N-gram Language Modeling & Kneser-Ney         | Lab 12: KenLM Shallow    |
-|      |                             | L23: Acoustic Temperature & Shallow Fusion         | **Assignment 5 Due**     |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 12   | Mod 08: Evaluation & Stats  | L24: Levenshtein Distance, WER and CER             | Lab 13: WER Engine       |
-|      |                             | L25: Scientific Benchmarking Methodology           | **Assignment 6 Out**     |
-|      |                             | L26: Statistical Significance & Bootstrap Tests    |                          |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 13   | Mod 09 & Mod 10             | L27: Forensic Reconstruction of Stages 1-9         | Lab 14: MWER Analysis    |
-|      |                             | L28: The MWER Sequence Optimization Illusion       | **Assignment 6 Due**     |
-|      |                             | L29: Dataset Expansion & The E22-01 Breakthrough   |                          |
-|      |                             | L30: Auditing S20R, S22C, and S22E Checkpoints     |                          |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-| 14   | Mod 11 & Mod 12             | L31: Neural LM Rescoring & Oracle Analysis         | **CAPSTONE DEFENSE**     |
-|      |                             | L32: Code-Switching & Dialectal Adaptation         | **FINAL EXAMINATION**    |
-|      |                             | L33: Production Streaming & Method C2 Chunking     |                          |
-|      |                             | L34: MLOps, Parity Testing & Reproducibility       |                          |
-|      |                             | L35: Capstone Synthesis: The Future of Kashmiri AI |                          |
-+------+-----------------------------+----------------------------------------------------+--------------------------+
-```
+Every major concept across all 12 modules is taught through the following structured lens:
+1. What is the underlying scientific phenomenon?
+2. Why is it important for speech recognition?
+3. What mathematics describes it?
+4. How have researchers historically approached it?
+5. Where did we encounter this problem in Kashmiri ASR?
+6. What approaches did we implement?
+7. Why did we make those decisions?
+8. What evidence did we obtain?
+9. What failed and why?
+10. What limitations remain?
+11. How can students investigate or improve the approach?
 
 ---
 
-## 4. Required Texts and References
+## 3. Complete 12-Module, 46-Lecture Curriculum Blueprint
 
-1. **Course Textbook**: *EduCasheer Kashmiri ASR: Principles, Algorithms, and Research Audits* (Compiled Lecture Notes, `teaching/modules/`).
-2. Graves, A., et al. (2006). *Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks*. ICML.
-3. Baevski, A., et al. (2020). *wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations*. NeurIPS.
-4. Babu, A., et al. (2021). *XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale*. Interspeech.
-5. Heafield, K. (2011). *KenLM: Faster and Smaller Language Model Queries*. WMT.
-6. Koul, O. N. (2005). *Modern Kashmiri Grammar*. Dunwoody Press.
+### Module 01: Understanding Speech and Our Research Problem
+*Central Question: What is speech, and why is building Kashmiri speech recognition a research problem?*  
+*Paper Contribution*: **Section 1 — Introduction & Problem Statement**
+- **L01**: Understanding Human Speech, Language and Communication
+- **L02**: Automatic Speech Recognition: Challenges and Mathematical Formulation
+- **L03**: Low-Resource Speech Recognition and Our Kashmiri Research Journey
+- *End-of-Module Research Activity*: Identify initial research questions, review foundational low-resource ASR literature, and draft Section 1 motivation.
 
----
+### Module 02: Science of Human Speech
+*Central Question: How does the human body produce speech, and how is information encoded in sound?*  
+*Paper Contribution*: **Section 3.1 — Kashmiri Acoustic Phonetics Background**
+- **L04**: Physics of Sound and Acoustic Waves
+- **L05**: Biology of Speech Production and Source-Filter Theory
+- **L06**: Acoustic Phonetics: Pitch, Harmonics, Formants and Resonances
+- *End-of-Module Research Activity*: Measure and visualize $F_0, F_1, F_2$ on real Kashmiri recordings (central vowels /əː, ɨ/, vowel length, palatalization).
 
-## 5. Course Policies
+### Module 03: Digital Speech and Signal Processing
+*Central Question: How can computers capture, represent and analyse human speech?*  
+*Paper Contribution*: **Section 5.1 — Audio Preprocessing & Methodological Reliability**
+- **L07**: Digital Audio, Sampling and Quantization
+- **L08**: Fourier Analysis and Frequency Representation
+- **L09**: STFT, Windowing and Spectrograms
+- **L10**: Mel Filterbanks, MFCCs and Acoustic Feature Representations
+- **L11**: Audio Preprocessing, Filtering and Resampling *(including the 22.05 kHz Bolbosh defect)*
+- *End-of-Module Research Activity*: Reproduce the 22.05 kHz sampling-rate distortion on Kashmiri speech, compute formant shifts, and generate reproducible figures.
 
-- **Academic Rigor**: All implementations must pass unit tests matching production criteria in `src/`.
-- **Reproducibility Mandate**: Every experimental claim submitted must include random seeds, manifest hashes, and hardware specifications.
-- **Data Ethics**: Students will adhere strictly to ethical guidelines regarding indigenous and low-resource community recordings.
+### Module 04: Linguistics and Computational Language Representation
+*Central Question: What exactly should a speech recognition system predict?*  
+*Paper Contribution*: **Sections 3.2 & 5.2 — Script, Vocabulary & Normalization Methodology**
+- **L12**: Phonetics, Phonology and Linguistics for ASR
+- **L13**: Kashmiri Phonology, Orthography and Linguistic Challenges
+- **L14**: Unicode, Tokenization, Vocabulary and Text Normalization
+- *End-of-Module Research Activity*: Audit character coverage (`|V|=47` vs. BPE), Unicode homoglyphs, and normalization correctness on Kashmiri transcripts.
+
+### Module 05: Speech Datasets and Low-Resource Data Engineering
+*Central Question: How do we obtain reliable training and evaluation data for a language with limited digital resources?*  
+*Paper Contribution*: **Section 4 — Datasets & Benchmark Design**
+- **L15**: Speech Corpus Design, Collection and Transcription
+- **L16**: Data Quality, Alignment, Cleaning and Augmentation *(signal-level generation)*
+- **L17**: Dataset Partitioning, Speaker Leakage and Benchmark Design
+- *End-of-Module Research Activity*: Audit dataset manifests, detect duplicates/leakage, and verify speaker-disjoint statistics.
+
+### Module 06: The Evolution of Speech Recognition
+*Central Question: How have scientists attempted to solve speech recognition over the decades?*  
+*Paper Contribution*: **Section 2 — Related Work & Baseline Analysis**
+- **L18**: Template Matching, Dynamic Time Warping and Statistical ASR
+- **L19**: Gaussian Mixture Models, HMMs and Viterbi Decoding
+- **L20**: Pronunciation Lexicons, WFSTs and Classical ASR *(explaining the Stage 01 Urdu Kaldi failure)*
+- **L21**: The Transition to End-to-End Neural Speech Recognition
+- *End-of-Module Research Activity*: Literature positioning and critical comparison of classical vs. E2E baselines for Kashmiri.
+
+### Module 07: Neural Networks and Speech Foundation Models
+*Central Question: How can neural networks learn representations of speech?*  
+*Paper Contribution*: **Section 5.3 — Model Architecture & Pretrained Selection**
+- **L22**: Neural Networks and Learned Acoustic Representations
+- **L23**: Temporal Convolutions and Receptive Fields *(XLS-R 7-layer CNN geometry)*
+- **L24**: Attention and Transformers for Speech
+- **L25**: Self-Supervised Learning and wav2vec 2.0
+- **L26**: Multilingual Speech Foundation Models and XLS-R
+- *End-of-Module Research Activity*: Probe layer-wise XLS-R 300M representations and cross-lingual transfer behavior on Kashmiri phonemes.
+
+### Module 08: Sequence Alignment, Acoustic Modelling and Training
+*Central Question: How does a machine learn to associate a speech signal with its transcription?*  
+*Paper Contribution*: **Section 6.1 — Training Methodology & Acoustic Experiments**
+- **L27**: The Sequence Alignment Problem
+- **L28**: Connectionist Temporal Classification: Theory and Mathematics
+- **L29**: Building and Training a CTC Speech Recognition Model
+- **L30**: Transfer Learning, Fine-Tuning and Optimization
+- **L31**: Data Scaling, Robustness and Sequence-Level Training *(`B-01` $\to$ `B-02C`, `R-01/R-02`, MWER)*
+- *End-of-Module Research Activity*: Reproduce small-scale CTC training/ablations and analyze training logs.
+
+### Module 09: Decoding and Language Modelling
+*Central Question: How does a machine convert uncertain acoustic predictions into coherent language?*  
+*Paper Contribution*: **Section 6.2 — Decoding Methodology & Ablations**
+- **L32**: Greedy Decoding and Beam Search
+- **L33**: CTC Prefix Beam Search
+- **L34**: Statistical Language Models and KenLM
+- **L35**: Shallow Fusion, Calibration and Neural Rescoring *($\alpha, \beta, T=1.08$, oracle WER)*
+- *End-of-Module Research Activity*: Run decoding hyperparameter sweeps, oracle WER checks, and LM error analysis.
+
+### Module 10: Evaluating Speech Recognition Scientifically
+*Central Question: How do we know whether an apparent improvement is actually a scientific improvement?*  
+*Paper Contribution*: **Section 7 — Results, Statistical Analysis & Reproducibility**
+- **L36**: Edit Distance, WER, CER and Linguistic Error Analysis
+- **L37**: Benchmarking, Generalization and Experimental Design *(multi-domain & long-form chunking Method C2)*
+- **L38**: Statistical Significance, Confidence Intervals and Bootstrap Testing
+- **L39**: Reproducibility and the Forensic Audit of Our Kashmiri ASR Research *(S20R/S20S, MWER negative result, S22C, Stage 27 parity)*
+- *End-of-Module Research Activity*: Independently reproduce benchmark tables, bootstrap CIs, and parity checks.
+
+### Module 11: Collaborative Research — Solving What Remains Unsolved
+*Central Question: What have we not solved yet, and how can we make a genuine contribution?*  
+*Paper Contribution*: **Section 8 — New Research Contributions & Error Frontiers**
+- **L40**: How to Identify and Formulate a Research Problem
+- **L41**: Literature Review and Research Hypothesis Development
+- **L42**: Designing Controlled ASR Experiments
+- **L43**: Collaborative Research Progress and Critical Analysis
+- *End-of-Module Research Activity*: Design, execute, and log original controlled experiments on unresolved Kashmiri ASR weaknesses (e.g., WAAZ spontaneous speech, code-switching, central vowel disambiguation).
+
+### Module 12: Scientific Paper Writing & Reproducible Publication
+*Central Question: How do we communicate, verify, and publish our scientific findings with full reproducibility?*  
+*Paper Contribution*: **Complete Manuscript & Open-Source Artifact Release**
+- **L44**: Structuring a Speech Research Paper & Positioning Novelty
+- **L45**: Synthesizing Figures, Tables, Error Analyses and Limitations
+- **L46**: Reproducibility Checklists, Internal Peer Review and Manuscript Finalization
+- *End-of-Module Research Activity*: Complete internal peer review, finalize [`RESEARCH_LOG.md`](file:///home/musa/Kashmiri%20Project/teaching/manuscript/RESEARCH_LOG.md), and assemble the camera-ready manuscript.
